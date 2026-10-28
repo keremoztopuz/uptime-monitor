@@ -21,6 +21,12 @@
 
     <build>
         <plugins>
+            <!-- Sürümü sabitliyoruz: yazılmazsa her Maven kurulumu kendi varsayılanını kullanır -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.0</version>
+            </plugin>
             <!-- `mvn package` çalışınca sunucuda `java -jar` ile başlatılabilen jar üretir -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
