@@ -1,13 +1,36 @@
 package dev.kerem.uptime;
 
+import java.io.IOException;
+import java.net.HttpURLConnection;
+import java.net.URI;
+import java.net.URL;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+
 public class App {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException, InterruptedException {
         System.out.println("uptime-monitor başladı");
 
-        // TODO 1: https://example.com adresine HttpClient ile GET isteği at, durum kodunu yazdır.
-        // TODO 2: İsteğin kaç milisaniye sürdüğünü ölç ve yazdır.
-        // TODO 3: urls.txt dosyasını satır satır oku, her URL için TODO 1-2'yi tekrarla.
-        // TODO 4: Ulaşılamayan siteler (exception) programı çökertmesin, "DOWN" olarak yazdırılsın.
+        List<String> lines = Files.readAllLines(Path.of("urls.txt"));
+
+        HttpClient client = HttpClient.newHttpClient();
+
+        for (String line: lines) {
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(line))
+                    .GET()
+                    .build();
+
+            long start = System.currentTimeMillis();
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+            long durationMs = System.currentTimeMillis() - start;
+            System.out.println(line + " -> " + response.statusCode() + " (" + durationMs + " ms.) ");
+        }
     }
 }
